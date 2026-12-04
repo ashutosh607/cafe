@@ -433,8 +433,9 @@ export default function HeroThreeScene({
         pivot.rotation.x = Math.cos(t * 0.37) * 0.012 - my * 0.04
         halo.material.opacity = 0.85 + Math.sin(t * 1.3) * 0.05
 
+        const isStacked = window.innerWidth <= 820
         world.position.x = baseX * (1 - e)
-        world.position.y = small ? 0.9 * (1 - e) : 0
+        world.position.y = isStacked ? 0.95 * (1 - e) : 0
         camera.position.set(
           mx * 0.35,
           0.35 + (-0.9 - 0.35) * e - my * 0.2,
@@ -457,7 +458,7 @@ export default function HeroThreeScene({
         })
 
         copy.style.opacity = String(Math.max(0, 1 - sp * 2.6))
-        copy.style.transform = small
+        copy.style.transform = isStacked
           ? `translateY(${-sp * 60}px)`
           : `translateY(calc(-46% - ${sp * 60}px))`
 
