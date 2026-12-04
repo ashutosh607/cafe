@@ -51,8 +51,12 @@ export default function SectionLabel({
     return () => ctx.revert()
   }, [])
 
-  const textColor = light ? 'text-[#B28A62]' : 'text-[#795437]'
-  const lineColor = light ? 'bg-[#B28A62]/50' : 'bg-[#795437]/45'
+  const textColor = light
+    ? 'text-[var(--color-ink-dark-accent)]'
+    : 'text-[var(--color-ink-light-accent)]'
+  const lineColor = light
+    ? 'bg-[var(--color-ink-dark-accent)]/60'
+    : 'bg-[var(--color-ink-light-accent)]/50'
 
   return (
     <div
@@ -70,7 +74,7 @@ export default function SectionLabel({
       )}
       <span
         data-label-text
-        className={`text-[11px] font-medium uppercase tracking-[0.24em] ${textColor}`}
+        className={`text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.22em] ${textColor}`}
       >
         {text}
       </span>

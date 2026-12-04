@@ -2,16 +2,93 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Slowhour Café — Good coffee, comforting bites, and moments worth slowing down for." />
-    <title>Slowhour Café — Your Everyday Coffee Escape</title>
+    <title>Slowhour Café — Slow Down. Stay Awhile.</title>
+    <meta
+      name="description"
+      content="Slowhour Café — Good coffee, comforting bites, and moments worth slowing down for."
+    />
+
+    <!-- Favicon & Apple Touch Icon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Slowhour Café" />
+    <meta property="og:title" content="Slowhour Café — Slow Down. Stay Awhile." />
+    <meta
+      property="og:description"
+      content="Good coffee, comforting bites, and moments worth slowing down for."
+    />
+    <meta property="og:image" content="https://slowhourcafe.in/images/cafe-atmosphere.webp" />
+    <meta property="og:url" content="https://slowhourcafe.in/" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Slowhour Café — Slow Down. Stay Awhile." />
+    <meta
+      name="twitter:description"
+      content="Good coffee, comforting bites, and moments worth slowing down for."
+    />
+    <meta name="twitter:image" content="https://slowhourcafe.in/images/cafe-atmosphere.webp" />
+
+    <!-- JSON-LD Structured Data (CafeOrCoffeeShop) -->
+    <script id="cafe-jsonld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CafeOrCoffeeShop",
+        "name": "Slowhour Café",
+        "description": "A cosy neighbourhood café serving freshly brewed coffee, soothing teas, comforting sandwiches, burgers, and warm bakery treats.",
+        "url": "https://slowhourcafe.in",
+        "image": "https://slowhourcafe.in/images/cafe-atmosphere.webp",
+        "telephone": "+91 98765 43210",
+        "email": "hello@slowhourcafe.in",
+        "hasMenu": "https://slowhourcafe.in/menu",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Shop No. 4, Maple Square, Riverside Road",
+          "addressLocality": "Neighbourhood District",
+          "postalCode": "400058",
+          "addressCountry": "IN"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "08:00",
+            "closes": "22:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Saturday", "Sunday"],
+            "opens": "09:00",
+            "closes": "23:00"
+          }
+        ],
+        "sameAs": [
+          "https://instagram.com",
+          "https://facebook.com",
+          "https://youtube.com"
+        ]
+      }
+    </script>
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
   </head>
   <body class="bg-[#171612] text-[#F4EFE6] antialiased selection:bg-[#795437] selection:text-[#FAF7F2]">
     <div id="root"></div>

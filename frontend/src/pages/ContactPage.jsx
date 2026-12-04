@@ -3,6 +3,7 @@ import { Send, CheckCircle2 } from 'lucide-react'
 import VisitUsSection from '../components/home/VisitUsSection'
 import SectionLabel from '../components/SectionLabel'
 import RevealHeading from '../components/RevealHeading'
+import SeoHead from '../components/SeoHead'
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
@@ -16,7 +17,12 @@ export default function ContactPage() {
 
   return (
     <main className="pt-20 bg-[#F4EFE6]">
-      <VisitUsSection />
+      <SeoHead
+        title="Visit & Contact Us — Slowhour Café"
+        description="Find Slowhour Café’s address, opening hours, phone, email, and directions, or send us a quick message."
+        path="/contact"
+      />
+      <VisitUsSection headingTag="h1" />
 
       {/* Simple Neighbourhood Note Form */}
       <section className="bg-[#FAF7F2] text-[#30251E] border-t border-[#30251E]/10 py-16 sm:py-20">
@@ -27,18 +33,18 @@ export default function ContactPage() {
               lines={['Questions or Group Visits?']}
               className="mt-4 font-serif text-3xl font-normal text-[#30251E] sm:text-4xl"
             />
-            <p className="mt-3 text-sm text-[#30251E]/70">
+            <p className="mt-3 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-light-body)]">
               Send us a quick message and our café team will get back to you.
             </p>
           </div>
 
           {submitted ? (
             <div className="mt-10 border border-[#795437]/30 bg-[#F4EFE6] p-8 text-center">
-              <CheckCircle2 className="mx-auto h-8 w-8 text-[#795437]" />
-              <h3 className="mt-3 font-serif text-2xl text-[#30251E]">
+              <CheckCircle2 className="mx-auto h-8 w-8 text-[var(--color-ink-light-accent)]" />
+              <h3 className="mt-3 font-serif text-2xl text-[var(--color-ink-light-heading)]">
                 Thank You, {form.name}
               </h3>
-              <p className="mt-2 text-sm text-[#30251E]/75">
+              <p className="mt-2 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-light-body)]">
                 Your note has been recorded locally for this demo preview. We
                 look forward to welcoming you at Slowhour Café!
               </p>
@@ -48,7 +54,7 @@ export default function ContactPage() {
                   setSubmitted(false)
                   setForm({ name: '', email: '', message: '' })
                 }}
-                className="mt-6 border border-[#795437] px-5 py-2 text-xs font-medium uppercase tracking-wider text-[#795437] hover:bg-[#795437] hover:text-[#FAF7F2] transition-colors"
+                className="mt-6 border border-[#795437] px-5 py-2 text-[length:var(--text-eyebrow)] font-medium uppercase tracking-wider text-[var(--color-ink-light-accent)] hover:bg-[#795437] hover:text-[#FAF7F2] transition-colors"
               >
                 Send Another Note
               </button>
@@ -59,7 +65,7 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-xs font-medium uppercase tracking-wider text-[#795437]"
+                    className="block text-[length:var(--text-eyebrow)] font-medium uppercase tracking-wider text-[var(--color-ink-light-accent)]"
                   >
                     Your Name
                   </label>
@@ -70,13 +76,13 @@ export default function ContactPage() {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="Ananya Sharma"
-                    className="mt-2 w-full border border-[#30251E]/20 bg-[#F4EFE6] px-4 py-3 text-sm text-[#30251E] placeholder:text-[#30251E]/40 focus:border-[#795437] focus:outline-none"
+                    className="mt-2 w-full border border-[#30251E]/25 bg-[#F4EFE6] px-4 py-3 text-[length:var(--text-body)] text-[var(--color-ink-light-heading)] placeholder:text-[var(--color-ink-light-muted)] focus:border-[#795437] focus:outline-none"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-xs font-medium uppercase tracking-wider text-[#795437]"
+                    className="block text-[length:var(--text-eyebrow)] font-medium uppercase tracking-wider text-[var(--color-ink-light-accent)]"
                   >
                     Email Address
                   </label>
@@ -89,7 +95,7 @@ export default function ContactPage() {
                       setForm({ ...form, email: e.target.value })
                     }
                     placeholder="you@example.com"
-                    className="mt-2 w-full border border-[#30251E]/20 bg-[#F4EFE6] px-4 py-3 text-sm text-[#30251E] placeholder:text-[#30251E]/40 focus:border-[#795437] focus:outline-none"
+                    className="mt-2 w-full border border-[#30251E]/25 bg-[#F4EFE6] px-4 py-3 text-[length:var(--text-body)] text-[var(--color-ink-light-heading)] placeholder:text-[var(--color-ink-light-muted)] focus:border-[#795437] focus:outline-none"
                   />
                 </div>
               </div>
@@ -97,7 +103,7 @@ export default function ContactPage() {
               <div>
                 <label
                   htmlFor="contact-msg"
-                  className="block text-xs font-medium uppercase tracking-wider text-[#795437]"
+                  className="block text-[length:var(--text-eyebrow)] font-medium uppercase tracking-wider text-[var(--color-ink-light-accent)]"
                 >
                   Message
                 </label>
@@ -110,13 +116,13 @@ export default function ContactPage() {
                     setForm({ ...form, message: e.target.value })
                   }
                   placeholder="Ask about menu items, group seating, or anything else..."
-                  className="mt-2 w-full border border-[#30251E]/20 bg-[#F4EFE6] px-4 py-3 text-sm text-[#30251E] placeholder:text-[#30251E]/40 focus:border-[#795437] focus:outline-none"
+                  className="mt-2 w-full border border-[#30251E]/25 bg-[#F4EFE6] px-4 py-3 text-[length:var(--text-body)] text-[var(--color-ink-light-heading)] placeholder:text-[var(--color-ink-light-muted)] focus:border-[#795437] focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 bg-[#795437] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#5E4029]"
+                className="inline-flex w-full items-center justify-center gap-2 bg-[#795437] px-6 py-3.5 text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#5E4029]"
               >
                 <Send className="h-3.5 w-3.5" />
                 <span>Send Message</span>

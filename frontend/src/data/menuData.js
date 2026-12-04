@@ -12,8 +12,8 @@ export const menuCategories = [
     showcaseTitle: 'Crafted Espresso & Smooth Milk',
     showcaseDescription:
       'Freshly ground medium-roast beans pulled slow for balanced sweetness, velvety microfoam, and comforting warmth in every cup.',
-    image: '/images/cappuccino.png',
-    secondaryImage: '/images/iced-coffee.png',
+    image: '/images/cappuccino.webp',
+    secondaryImage: '/images/iced-coffee.webp',
     items: [
       {
         name: 'Espresso',
@@ -66,8 +66,8 @@ export const menuCategories = [
     showcaseTitle: 'Spiced Chai & Cool Refreshers',
     showcaseDescription:
       'From aromatic cardamom-infused masala chai brewed fresh in small batches to crisp iced teas and thick milkshakes.',
-    image: '/images/masala-chai.png',
-    secondaryImage: '/images/iced-coffee.png',
+    image: '/images/masala-chai.webp',
+    secondaryImage: '/images/iced-coffee.webp',
     items: [
       {
         name: 'Masala Chai',
@@ -110,8 +110,8 @@ export const menuCategories = [
     showcaseTitle: 'Toasted Sandwiches & Café Classics',
     showcaseDescription:
       'Golden-pressed grilled sandwiches, crispy golden fries, garlic bread, and hearty café burgers made fresh to order.',
-    image: '/images/grilled-sandwich.png',
-    secondaryImage: '/images/burger-fries.png',
+    image: '/images/burger-fries.webp',
+    secondaryImage: '/images/grilled-sandwich.webp',
     items: [
       {
         name: 'Veg Sandwich',
@@ -169,8 +169,8 @@ export const menuCategories = [
     showcaseTitle: 'Fudgy Brownies & Flaky Pastries',
     showcaseDescription:
       'Warm dark chocolate brownies, buttery laminated croissants, rich cheesecake slices, and soft bakery muffins.',
-    image: '/images/chocolate-brownie.png',
-    secondaryImage: '/images/croissant.png',
+    image: '/images/croissant.webp',
+    secondaryImage: '/images/chocolate-brownie.webp',
     items: [
       {
         name: 'Chocolate Brownie',
@@ -212,7 +212,7 @@ export const signatureFavourites = [
     name: 'Cappuccino',
     caption: 'Rich, creamy and always a favourite.',
     price: '₹160',
-    image: '/images/cappuccino.png',
+    image: '/images/cappuccino.webp',
     category: 'coffee',
   },
   {
@@ -220,7 +220,7 @@ export const signatureFavourites = [
     name: 'Grilled Sandwich',
     caption: 'Crispy, cheesy and perfectly satisfying.',
     price: '₹210',
-    image: '/images/grilled-sandwich.png',
+    image: '/images/grilled-sandwich.webp',
     category: 'quick-bites',
   },
   {
@@ -228,7 +228,7 @@ export const signatureFavourites = [
     name: 'Chocolate Brownie',
     caption: 'A warm, chocolatey treat that never disappoints.',
     price: '₹180',
-    image: '/images/chocolate-brownie.png',
+    image: '/images/chocolate-brownie.webp',
     category: 'desserts-bakery',
   },
 ]

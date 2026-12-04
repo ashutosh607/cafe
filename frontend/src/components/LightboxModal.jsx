@@ -54,8 +54,8 @@ export default function LightboxModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Bar */}
-        <div className="mb-4 flex w-full items-center justify-between text-[#F4EFE6]">
-          <div className="text-xs uppercase tracking-[0.2em] text-[#B28A62]">
+        <div className="mb-4 flex w-full items-center justify-between text-[var(--color-ink-dark-body)]">
+          <div className="text-[length:var(--text-eyebrow)] uppercase tracking-[0.18em] text-[var(--color-ink-dark-accent)]">
             {activeIndex + 1} / {items.length} · {current.category}
           </div>
           <button
@@ -63,7 +63,7 @@ export default function LightboxModal({
             type="button"
             onClick={onClose}
             aria-label="Close image viewer"
-            className="flex h-10 w-10 items-center justify-center border border-[#F4EFE6]/20 text-[#FAF7F2] transition-colors hover:border-[#B28A62] hover:text-[#B28A62] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B28A62]"
+            className="flex h-10 w-10 items-center justify-center border border-[#F4EFE6]/25 text-[var(--color-ink-dark-heading)] transition-colors hover:border-[var(--color-ink-dark-accent)] hover:text-[var(--color-ink-dark-accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ink-dark-accent)]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -98,8 +98,8 @@ export default function LightboxModal({
 
         {/* Caption */}
         <div className="mt-4 text-center">
-          <h3 className="font-serif text-xl text-[#FAF7F2]">{current.title}</h3>
-          <p className="mt-1 text-xs text-[#F4EFE6]/70">{current.caption}</p>
+          <h3 className="font-serif text-xl text-[var(--color-ink-dark-heading)]">{current.title}</h3>
+          <p className="mt-1 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-dark-body)]">{current.caption}</p>
         </div>
       </div>
     </div>

@@ -65,8 +65,8 @@ export default function AtmosphereSection() {
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <img
           ref={bgRef}
-          src="/images/cafe-atmosphere.png"
-          alt="Guests enjoying coffee inside Slowhour Café"
+          src="/images/cafe-atmosphere.webp"
+          alt="Cosy brick and timber interior of Slowhour Café with warm Edison bulb lighting and guests at wooden tables"
           loading="lazy"
           className="h-full w-full object-cover will-change-transform"
         />
@@ -77,7 +77,7 @@ export default function AtmosphereSection() {
       </div>
 
       {/* Editorial Copy */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 lg:px-12">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 py-16 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-12 lg:py-24">
         <div className="max-w-lg">
           <SectionLabel text={siteConfig.atmosphere.eyebrow} light />
 
@@ -86,19 +86,26 @@ export default function AtmosphereSection() {
             className="mt-5 font-serif text-4xl font-normal leading-[1.08] text-[#FAF7F2] sm:text-5xl lg:text-[56px]"
           />
 
-          <p className="mt-6 text-sm leading-relaxed text-[#F4EFE6]/80 sm:text-base">
+          <p className="mt-6 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-dark-body)]">
             {siteConfig.atmosphere.body}
           </p>
 
           <div className="mt-8">
             <Link
               to={siteConfig.atmosphere.ctaTo}
-              className="group inline-flex items-center gap-2.5 bg-[#795437] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-all duration-300 hover:bg-[#8E6544] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B28A62]"
+              className="group inline-flex items-center gap-2.5 bg-[#795437] px-6 py-3 text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-all duration-300 hover:bg-[#8E6544] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ink-dark-accent)]"
             >
               <span>{siteConfig.atmosphere.ctaLabel}</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
+        </div>
+
+        {/* Short "slow hour" Overlay Line */}
+        <div className="w-fit border border-[#E6C18E]/30 bg-[#171612]/80 px-5 py-3 backdrop-blur-sm">
+          <p className="font-serif text-lg italic tracking-wide text-[var(--color-ink-dark-heading)] sm:text-xl">
+            “Unhurried by design.”
+          </p>
         </div>
       </div>
     </section>

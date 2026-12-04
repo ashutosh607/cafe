@@ -6,6 +6,7 @@ import { gsap } from '../hooks/useLenisGsap'
 import SectionLabel from '../components/SectionLabel'
 import RevealHeading from '../components/RevealHeading'
 import ParallaxImage from '../components/ParallaxImage'
+import SeoHead from '../components/SeoHead'
 
 const categoryIcons = {
   coffee: Coffee,
@@ -51,6 +52,11 @@ export default function MenuPage() {
 
   return (
     <main className="bg-[#FAF7F2] text-[#30251E]">
+      <SeoHead
+        title="Our Menu — Slowhour Café"
+        description="Explore the Slowhour Café menu: freshly brewed coffee, spiced masala chai, refreshing drinks, grilled sandwiches, burgers, and warm bakery treats."
+        path="/menu"
+      />
       {/* Dark Editorial Menu Banner */}
       <section className="relative overflow-hidden bg-[#171612] pt-32 pb-16 text-[#FAF7F2] sm:pt-40 sm:pb-24">
         <div className="pointer-events-none absolute inset-0 opacity-35">
@@ -66,11 +72,12 @@ export default function MenuPage() {
           <div className="max-w-xl">
             <SectionLabel text="OUR MENU" light />
             <RevealHeading
+              as="h1"
               lines={['The Slowhour Menu']}
               immediate
               className="mt-4 font-serif text-4xl font-normal leading-tight text-[#FAF7F2] sm:text-6xl"
             />
-            <p className="mt-4 text-sm leading-relaxed text-[#F4EFE6]/80 sm:text-base">
+            <p className="mt-4 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-dark-body)]">
               A comforting selection of coffees, teas, quick bites and sweet
               treats, made for every mood.
             </p>
@@ -84,10 +91,10 @@ export default function MenuPage() {
           <button
             type="button"
             onClick={() => handleSelect('all')}
-            className={`shrink-0 px-5 py-2.5 text-xs font-medium tracking-wide transition-all duration-200 ${
+            className={`inline-flex min-h-[44px] shrink-0 items-center px-5 py-2.5 text-[length:var(--text-eyebrow)] font-medium tracking-wide transition-all duration-200 ${
               selected === 'all'
                 ? 'bg-[#795437] text-[#FAF7F2]'
-                : 'text-[#30251E]/80 hover:bg-[#30251E]/5 hover:text-[#30251E]'
+                : 'text-[var(--color-ink-light-body)] hover:bg-[#30251E]/5 hover:text-[var(--color-ink-light-heading)]'
             }`}
           >
             All Categories
@@ -101,10 +108,10 @@ export default function MenuPage() {
                 key={cat.id}
                 type="button"
                 onClick={() => handleSelect(cat.id)}
-                className={`inline-flex shrink-0 items-center gap-2 px-5 py-2.5 text-xs font-medium tracking-wide transition-all duration-200 ${
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 px-5 py-2.5 text-[length:var(--text-eyebrow)] font-medium tracking-wide transition-all duration-200 ${
                   isActive
                     ? 'bg-[#795437] text-[#FAF7F2]'
-                    : 'text-[#30251E]/80 hover:bg-[#30251E]/5 hover:text-[#30251E]'
+                    : 'text-[var(--color-ink-light-body)] hover:bg-[#30251E]/5 hover:text-[var(--color-ink-light-heading)]'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -126,10 +133,10 @@ export default function MenuPage() {
             <article key={cat.id} data-menu-card>
               <div className="mb-6">
                 <SectionLabel text={cat.eyebrow} />
-                <h2 className="mt-2 font-serif text-3xl font-normal text-[#30251E] sm:text-4xl">
+                <h2 className="mt-2 font-serif text-3xl font-normal text-[var(--color-ink-light-heading)] sm:text-4xl">
                   {cat.label}
                 </h2>
-                <p className="mt-1.5 text-xs text-[#30251E]/70">
+                <p className="mt-1.5 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-light-muted)]">
                   {cat.subtitle}
                 </p>
               </div>
@@ -148,17 +155,17 @@ export default function MenuPage() {
                   {cat.items.map((item) => (
                     <li
                       key={item.name}
-                      className="flex items-start justify-between gap-4 py-3"
+                      className="flex items-start justify-between gap-4 py-3.5"
                     >
                       <div>
-                        <h3 className="text-sm font-semibold text-[#30251E]">
+                        <h3 className="text-[length:var(--text-item-name)] font-semibold text-[var(--color-ink-light-heading)]">
                           {item.name}
                         </h3>
-                        <p className="mt-0.5 text-xs text-[#30251E]/65">
+                        <p className="mt-0.5 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-light-body)]">
                           {item.description}
                         </p>
                       </div>
-                      <span className="shrink-0 text-sm font-medium text-[#795437]">
+                      <span className="shrink-0 text-[length:var(--text-price)] font-semibold text-[var(--color-ink-light-price)]">
                         {item.price}
                       </span>
                     </li>

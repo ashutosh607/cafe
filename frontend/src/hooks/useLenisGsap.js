@@ -41,7 +41,20 @@ export function useLenisGsap() {
     gsap.ticker.add(tick)
     gsap.ticker.lagSmoothing(0)
 
+    const onAnchorClick = (e) => {
+      const anchor = e.target.closest('a[href^="#"]')
+      if (!anchor) return
+      const hash = anchor.getAttribute('href')
+      if (!hash || hash === '#') return
+      const target = document.querySelector(hash)
+      if (!target) return
+      e.preventDefault()
+      lenis.scrollTo(target, { offset: -72 })
+    }
+    document.addEventListener('click', onAnchorClick)
+
     return () => {
+      document.removeEventListener('click', onAnchorClick)
       gsap.ticker.remove(tick)
       lenis.off('scroll', onScroll)
       lenis.destroy()

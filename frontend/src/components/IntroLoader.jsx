@@ -32,25 +32,14 @@ export default function IntroLoader({ onComplete }) {
 
       tl.fromTo(
         logoRef.current,
-        { opacity: 0, y: 14 },
-        { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }
-      )
-        .to(logoRef.current, {
-          opacity: 0,
-          y: -12,
-          duration: 0.3,
-          delay: 0.2,
-          ease: 'power2.in',
-        })
-        .to(
-          overlayRef.current,
-          {
-            clipPath: 'inset(0% 0% 100% 0%)',
-            duration: 0.55,
-            ease: 'expo.inOut',
-          },
-          '-=0.1'
-        )
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.25, ease: 'power3.out' }
+      ).to(overlayRef.current, {
+        clipPath: 'inset(0% 0% 100% 0%)',
+        duration: 0.35,
+        delay: 0.05,
+        ease: 'expo.inOut',
+      })
     }, overlayRef)
 
     return () => ctx.revert()

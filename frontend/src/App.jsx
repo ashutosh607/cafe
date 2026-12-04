@@ -1,14 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { useLenisGsap, gsap, ScrollTrigger } from './hooks/useLenisGsap'
 import IntroLoader from './components/IntroLoader'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import HomePage from './pages/HomePage'
-import MenuPage from './pages/MenuPage'
-import AboutPage from './pages/AboutPage'
-import GalleryPage from './pages/GalleryPage'
-import ContactPage from './pages/ContactPage'
+
+const MenuPage = lazy(() => import('./pages/MenuPage'))
+const AboutPage = lazy(() => import('./pages/AboutPage'))
+const GalleryPage = lazy(() => import('./pages/GalleryPage'))
+const ContactPage = lazy(() => import('./pages/ContactPage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
 function AppShell() {
   const lenisRef = useLenisGsap()
@@ -64,23 +66,22 @@ function AppShell() {
       <Navbar lenisRef={lenisRef} />
 
       <div className="flex-1">
-        <Routes>
-          <Route
-            path="/"
-            element={<HomePage introReady={introDone} lenisRef={lenisRef} />}
-          />
-          <Route path="/menu" element={<MenuPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route
-            path="/gallery"
-            element={<GalleryPage lenisRef={lenisRef} />}
-          />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route
-            path="*"
-            element={<HomePage introReady={introDone} lenisRef={lenisRef} />}
-          />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route
+              path="/"
+              element={<HomePage introReady={introDone} lenisRef={lenisRef} />}
+            />
+            <Route path="/menu" element={<MenuPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route
+              path="/gallery"
+              element={<GalleryPage lenisRef={lenisRef} />}
+            />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
       </div>
 
       <Footer />

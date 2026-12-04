@@ -38,7 +38,7 @@ export default function SignatureFavourites() {
   return (
     <section
       ref={sectionRef}
-      className="bg-[#F4EFE6] text-[#30251E] py-16 sm:py-24"
+      className="bg-[#F4EFE6] text-[#30251E] py-16 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
@@ -47,43 +47,51 @@ export default function SignatureFavourites() {
             <SectionLabel text="SIGNATURE FAVOURITES" />
             <RevealHeading
               lines={['Made for Your', 'Little Cravings']}
-              className="mt-4 font-serif text-4xl font-normal leading-[1.08] text-[#30251E] sm:text-5xl"
+              className="mt-4 font-serif text-4xl font-normal leading-[1.08] text-[var(--color-ink-light-heading)] sm:text-5xl"
             />
-            <p className="mt-5 text-sm leading-relaxed text-[#30251E]/75">
+            <p className="mt-5 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-light-body)]">
               Our most-loved picks, perfect for a coffee break, a quick bite, or
               a well-deserved treat.
             </p>
           </div>
 
-          {/* Three Photographic Compositions */}
+          {/* Three Clean Cards */}
           <div className="lg:col-span-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
             {signatureFavourites.map((item) => (
               <article
                 key={item.id}
                 data-fav-card
-                className="group relative overflow-hidden bg-[#201D18] transition-transform duration-500 hover:-translate-y-1"
+                className="group flex h-full flex-col overflow-hidden bg-[#FAF7F2] ring-1 ring-[#30251E]/10 shadow-[0_6px_20px_rgba(48,37,30,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_38px_rgba(48,37,30,0.14)]"
               >
-                <div className="aspect-[4/3] sm:aspect-[4/5] overflow-hidden">
+                <div className="aspect-[4/3] w-full overflow-hidden">
                   <img
                     src={item.image}
-                    alt={item.name}
+                    alt={`${item.name} — ${item.caption}`}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#171612]/90 via-[#171612]/25 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5 text-[#FAF7F2]">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-serif text-xl font-normal">
+
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <span className="inline-block rounded-full bg-[#795437]/12 px-2.5 py-0.5 text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.14em] text-[var(--color-ink-light-accent)]">
+                      Popular
+                    </span>
+
+                    <h3 className="mt-2.5 font-serif text-[length:var(--text-item-name)] sm:text-xl font-normal text-[var(--color-ink-light-heading)]">
                       {item.name}
                     </h3>
-                    <span className="text-xs font-medium text-[#B28A62]">
+
+                    <p className="mt-1.5 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-light-body)]">
+                      {item.caption}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 border-t border-[#30251E]/10 pt-3">
+                    <span className="text-[length:var(--text-price)] font-semibold text-[var(--color-ink-light-price)]">
                       {item.price}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-[#F4EFE6]/75">
-                    {item.caption}
-                  </p>
                 </div>
               </article>
             ))}

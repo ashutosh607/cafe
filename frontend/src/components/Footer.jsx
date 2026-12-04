@@ -37,26 +37,26 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div>
-            <Link to="/" className="inline-flex items-center gap-2.5 text-[#FAF7F2]">
-              <CoffeeCupIcon className="h-6 w-6 text-[#B28A62]" />
+            <Link to="/" className="inline-flex items-center gap-2.5 text-[var(--color-ink-dark-heading)]">
+              <CoffeeCupIcon className="h-6 w-6 text-[var(--color-ink-dark-accent)]" />
               <span className="font-serif text-xl">{siteConfig.name}</span>
             </Link>
-            <p className="mt-3 text-xs leading-relaxed text-[#F4EFE6]/70 max-w-xs">
+            <p className="mt-3 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-dark-body)] max-w-xs">
               {siteConfig.tagline}
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-[#B28A62]">
+            <h3 className="text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.2em] text-[var(--color-ink-dark-accent)]">
               Quick Links
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#F4EFE6]/80">
+            <ul className="mt-4 space-y-2.5 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-dark-body)]">
               {siteConfig.navLinks.map((item) => (
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="transition-colors duration-200 hover:text-[#FAF7F2] hover:underline underline-offset-4"
+                    className="transition-colors duration-200 hover:text-[var(--color-ink-dark-heading)] hover:underline underline-offset-4"
                   >
                     {item.label}
                   </Link>
@@ -65,7 +65,7 @@ export default function Footer() {
               <li>
                 <Link
                   to="/contact"
-                  className="transition-colors duration-200 hover:text-[#FAF7F2] hover:underline underline-offset-4"
+                  className="transition-colors duration-200 hover:text-[var(--color-ink-dark-heading)] hover:underline underline-offset-4"
                 >
                   Visit Us
                 </Link>
@@ -75,28 +75,28 @@ export default function Footer() {
 
           {/* Contact Us */}
           <div>
-            <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-[#B28A62]">
+            <h3 className="text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.2em] text-[var(--color-ink-dark-accent)]">
               Get In Touch
             </h3>
-            <ul className="mt-4 space-y-3 text-xs leading-relaxed text-[#F4EFE6]/75">
+            <ul className="mt-4 space-y-3 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-dark-body)]">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B28A62]" />
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[var(--color-ink-dark-accent)]" />
                 <span>{siteConfig.contact.addressLines.join(' ')}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-[#B28A62]" />
+                <Phone className="h-4 w-4 shrink-0 text-[var(--color-ink-dark-accent)]" />
                 <a
                   href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`}
-                  className="hover:text-[#FAF7F2] transition-colors"
+                  className="hover:text-[var(--color-ink-dark-heading)] transition-colors"
                 >
                   {siteConfig.contact.phone}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-3.5 w-3.5 shrink-0 text-[#B28A62]" />
+                <Mail className="h-4 w-4 shrink-0 text-[var(--color-ink-dark-accent)]" />
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="hover:text-[#FAF7F2] transition-colors"
+                  className="hover:text-[var(--color-ink-dark-heading)] transition-colors"
                 >
                   {siteConfig.contact.email}
                 </a>
@@ -106,7 +106,7 @@ export default function Footer() {
 
           {/* Follow Us */}
           <div>
-            <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-[#B28A62]">
+            <h3 className="text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.2em] text-[var(--color-ink-dark-accent)]">
               Follow Us
             </h3>
             <div className="mt-4 flex items-center gap-3">
@@ -117,7 +117,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={social.label}
-                  className="flex h-9 w-9 items-center justify-center border border-[#F4EFE6]/20 text-[#F4EFE6]/80 transition-all duration-200 hover:border-[#B28A62] hover:text-[#FAF7F2]"
+                  className="flex h-11 w-11 items-center justify-center border border-[#F4EFE6]/25 text-[var(--color-ink-dark-body)] transition-all duration-200 hover:border-[var(--color-ink-dark-accent)] hover:text-[var(--color-ink-dark-heading)]"
                 >
                   <SocialIcon name={social.key} />
                 </a>
@@ -127,7 +127,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="mt-12 border-t border-[#F4EFE6]/10 pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-[11px] text-[#F4EFE6]/50">
+        <div className="mt-12 border-t border-[#F4EFE6]/15 pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-[length:var(--text-eyebrow)] text-[var(--color-ink-dark-muted)]">
           <p>© {CURRENT_YEAR} {siteConfig.name}. All Rights Reserved.</p>
           <p>Coffee · Food · Good Company</p>
         </div>

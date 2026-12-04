@@ -2,6 +2,7 @@ import StorySection from '../components/home/StorySection'
 import AtmosphereSection from '../components/home/AtmosphereSection'
 import SectionLabel from '../components/SectionLabel'
 import RevealHeading from '../components/RevealHeading'
+import SeoHead from '../components/SeoHead'
 
 const values = [
   {
@@ -24,7 +25,12 @@ const values = [
 export default function AboutPage() {
   return (
     <main className="pt-20 bg-[#F4EFE6]">
-      <StorySection />
+      <SeoHead
+        title="Our Story — Slowhour Café"
+        description="Discover the story behind Slowhour Café — a cosy neighbourhood corner built around freshly brewed coffee, warm kitchen bakes, and an unhurried pace."
+        path="/about"
+      />
+      <StorySection headingTag="h1" />
 
       {/* Three Pillars */}
       <section className="bg-[#FAF7F2] text-[#30251E] border-y border-[#30251E]/10 py-16 sm:py-20">
@@ -43,13 +49,13 @@ export default function AboutPage() {
                 key={val.number}
                 className="border-t border-[#30251E]/15 pt-6"
               >
-                <span className="text-xs font-medium tracking-[0.2em] text-[#795437]">
+                <span className="text-[length:var(--text-eyebrow)] font-medium tracking-[0.2em] text-[var(--color-ink-light-accent)]">
                   {val.number}
                 </span>
-                <h3 className="mt-3 font-serif text-2xl text-[#30251E]">
+                <h3 className="mt-3 font-serif text-2xl text-[var(--color-ink-light-heading)]">
                   {val.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#30251E]/75">
+                <p className="mt-2.5 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-light-body)]">
                   {val.text}
                 </p>
               </div>

@@ -1,0 +1,250 @@
+.lamp-hero {
+  --bg: #0b0604;
+  --amber: #e9b46a;
+  --cream: #f4e8d6;
+  --muted: #cdbba2;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  position: relative;
+  height: 230vh;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.lamp-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.lamp-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lamp-vig {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 60% 50%,
+    transparent 40%,
+    rgba(6, 3, 2, 0.8) 100%
+  );
+}
+
+.lamp-copy {
+  position: absolute;
+  z-index: 4;
+  left: clamp(22px, 6vw, 96px);
+  top: 50%;
+  transform: translateY(-46%);
+  max-width: min(640px, 88vw);
+  will-change: opacity, transform;
+}
+
+.lamp-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 0 0 26px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lamp-eyebrow::before {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: var(--amber);
+}
+
+.lamp-h1 {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(3rem, 8.4vw, 7.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin: 0 0 28px;
+}
+
+.lamp-h1 em {
+  font-style: italic;
+  color: var(--amber);
+}
+
+.lamp-sub {
+  font-size: clamp(0.98rem, 1.6vw, 1.1rem);
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 420px;
+  margin: 0 0 40px;
+}
+
+.lamp-cta {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.lamp-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #1a0e06;
+  background: var(--cream);
+  padding: 17px 34px;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.lamp-btn:hover,
+.lamp-btn:focus-visible {
+  background: var(--amber);
+  transform: translateY(-2px);
+}
+
+.lamp-lnk {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--cream);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(244, 232, 214, 0.45);
+  padding-bottom: 6px;
+}
+
+.lamp-lnk:hover,
+.lamp-lnk:focus-visible {
+  color: var(--amber);
+  border-bottom-color: var(--amber);
+}
+
+.lamp-cap {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12vh);
+  text-align: center;
+  opacity: 0;
+  padding: 0 24px;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.lamp-cap h2 {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  color: var(--cream);
+  margin: 0 0 12px;
+}
+
+.lamp-cap p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.lamp-scroll {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
+  left: clamp(22px, 6vw, 96px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cream);
+  pointer-events: none;
+}
+
+.lamp-scroll i {
+  width: 54px;
+  height: 1px;
+  background: rgba(244, 232, 214, 0.35);
+  position: relative;
+  overflow: hidden;
+  display: block;
+}
+
+.lamp-scroll i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cream);
+  animation: lampScrollRun 2.4s ease-in-out infinite;
+}
+
+@keyframes lampScrollRun {
+  0% {
+    transform: translateX(-100%);
+  }
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.lamp-hero.lamp-nogl .lamp-stage {
+  background: radial-gradient(
+      circle at 70% 38%,
+      rgba(233, 180, 106, 0.4),
+      rgba(11, 6, 4, 0) 45%
+    ),
+    var(--bg);
+}
+
+.lamp-hero.lamp-nogl .lamp-cap {
+  opacity: 0 !important;
+}
+
+@media (max-width: 760px) {
+  .lamp-copy {
+    top: auto;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
+    transform: none;
+  }
+
+  .lamp-scroll {
+    display: none;
+  }
+
+  .lamp-h1 {
+    font-size: clamp(2.6rem, 13vw, 3.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-scroll i::after {
+    animation: none;
+  }
+
+  .lamp-btn {
+    transition: none;
+  }
+}
