@@ -1,0 +1,116 @@
+import { useMemo, useState } from 'react'
+import { galleryItems } from '../data/galleryData'
+import SectionLabel from '../components/SectionLabel'
+import RevealHeading from '../components/RevealHeading'
+import ParallaxImage from '../components/ParallaxImage'
+import LightboxModal from '../components/LightboxModal'
+
+export default function GalleryPage({ lenisRef }) {
+  const [filter, setFilter] = useState('All')
+  const [activeIndex, setActiveIndex] = useState(null)
+
+  const categories = useMemo(
+    () => ['All', ...new Set(galleryItems.map((i) => i.category))],
+    []
+  )
+
+  const filteredItems = useMemo(
+    () =>
+      filter === 'All'
+        ? galleryItems
+        : galleryItems.filter((i) => i.category === filter),
+    [filter]
+  )
+
+  return (
+    <main className="bg-[#171612] text-[#F4EFE6] pt-28 pb-20 sm:pt-36 sm:pb-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="text-center max-w-2xl mx-auto">
+          <SectionLabel text="GALLERY" light centered />
+          <RevealHeading
+            lines={['A Glimpse of Slowhour']}
+            immediate
+            className="mt-4 font-serif text-4xl font-normal text-[#FAF7F2] sm:text-5xl"
+          />
+          <p className="mt-4 text-sm text-[#F4EFE6]/70 sm:text-base">
+            Coffee, comfort food, sweet treats, and the little moments that make
+            our café special.
+          </p>
+        </div>
+
+        {/* Filter Pills */}
+        <div className="mt-10 flex flex-wrap justify-center gap-2">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setFilter(cat)}
+              className={`px-4 py-2 text-xs tracking-wide transition-colors ${
+                filter === cat
+                  ? 'bg-[#795437] text-[#FAF7F2]'
+                  : 'border border-[#F4EFE6]/15 text-[#F4EFE6]/70 hover:border-[#B28A62] hover:text-[#FAF7F2]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Masonry-style Editorial Grid */}
+        <div className="mt-12 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
+          {filteredItems.map((item, idx) => {
+            const aspectClass =
+              item.aspect === 'portrait'
+                ? 'aspect-[3/4]'
+                : item.aspect === 'square'
+                  ? 'aspect-square'
+                  : 'aspect-[4/3]'
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                className="group relative block w-full break-inside-avoid overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B28A62]"
+              >
+                <ParallaxImage
+                  src={item.image}
+                  alt={item.title}
+                  className={`${aspectClass} w-full`}
+                  parallaxSpeed={6}
+                  delay={(idx % 3) * 0.08}
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171612]/85 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#B28A62]">
+                    {item.category}
+                  </span>
+                  <p className="font-serif text-lg text-[#FAF7F2]">
+                    {item.title}
+                  </p>
+                </div>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      <LightboxModal
+        items={filteredItems}
+        activeIndex={activeIndex}
+        onClose={() => setActiveIndex(null)}
+        onPrev={() =>
+          setActiveIndex((prev) =>
+            prev === 0 ? filteredItems.length - 1 : prev - 1
+          )
+        }
+        onNext={() =>
+          setActiveIndex((prev) =>
+            prev === filteredItems.length - 1 ? 0 : prev + 1
+          )
+        }
+        lenisRef={lenisRef}
+      />
+    </main>
+  )
+}
