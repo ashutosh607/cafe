@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import SectionLabel from '../SectionLabel'
 import RevealHeading from '../RevealHeading'
 import ParallaxImage from '../ParallaxImage'
+import Magnet from '../animations/Magnet'
 import { siteConfig } from '../../data/siteConfig'
 
 export default function StorySection({ headingTag = 'h2' }) {
@@ -25,13 +26,15 @@ export default function StorySection({ headingTag = 'h2' }) {
             </p>
 
             <div className="mt-8">
-              <Link
-                to={siteConfig.storyPreview.ctaTo}
-                className="group inline-flex items-center gap-2.5 bg-[#795437] px-6 py-3 text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-all duration-300 hover:bg-[#5E4029] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#795437]"
-              >
-                <span>{siteConfig.storyPreview.ctaLabel}</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+              <Magnet>
+                <Link
+                  to={siteConfig.storyPreview.ctaTo}
+                  className="group inline-flex items-center gap-2.5 bg-[#795437] px-6 py-3 text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-all duration-300 hover:bg-[#5E4029] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#795437]"
+                >
+                  <span>{siteConfig.storyPreview.ctaLabel}</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </Magnet>
             </div>
           </div>
 

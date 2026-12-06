@@ -6,6 +6,7 @@ import SectionLabel from '../SectionLabel'
 import RevealHeading from '../RevealHeading'
 import ParallaxImage from '../ParallaxImage'
 import LightboxModal from '../LightboxModal'
+import Magnet from '../animations/Magnet'
 
 export default function GalleryPreview({ lenisRef }) {
   const [activeIndex, setActiveIndex] = useState(null)
@@ -27,13 +28,15 @@ export default function GalleryPreview({ lenisRef }) {
               neighbourhood café special.
             </p>
             <div className="mt-8">
-              <Link
-                to="/gallery"
-                className="group inline-flex items-center gap-2.5 bg-[#795437] px-6 py-3 text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-all duration-300 hover:bg-[#5E4029] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#795437]"
-              >
-                <span>View Full Gallery</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+              <Magnet>
+                <Link
+                  to="/gallery"
+                  className="group inline-flex items-center gap-2.5 bg-[#795437] px-6 py-3 text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-all duration-300 hover:bg-[#5E4029] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#795437]"
+                >
+                  <span>View Full Gallery</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </Magnet>
             </div>
           </div>
 

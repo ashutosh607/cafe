@@ -1,136 +1,21 @@
 import { Link } from 'react-router-dom'
-import { MapPin, Phone, Mail } from 'lucide-react'
-import CoffeeCupIcon from './CoffeeCupIcon'
+import { ArrowUpRight, ArrowUp, Coffee } from 'lucide-react'
 import { siteConfig } from '../data/siteConfig'
-
 const CURRENT_YEAR = new Date().getFullYear()
-
-function SocialIcon({ name }) {
-  if (name === 'instagram') {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-      </svg>
-    )
-  }
-  if (name === 'facebook') {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
-        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-      </svg>
-    )
-  }
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
-      <rect x="2" y="5" width="20" height="14" rx="4" />
-      <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none" />
-    </svg>
-  )
-}
 
 export default function Footer() {
   return (
-    <footer className="bg-[#171612] text-[#F4EFE6] border-t border-[#F4EFE6]/10">
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {/* Brand Column */}
-          <div>
-            <Link to="/" className="inline-flex items-center gap-2.5 text-[var(--color-ink-dark-heading)]">
-              <CoffeeCupIcon className="h-6 w-6 text-[var(--color-ink-dark-accent)]" />
-              <span className="font-serif text-xl">{siteConfig.name}</span>
-            </Link>
-            <p className="mt-3 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-dark-body)] max-w-xs">
-              {siteConfig.tagline}
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.2em] text-[var(--color-ink-dark-accent)]">
-              Quick Links
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-dark-body)]">
-              {siteConfig.navLinks.map((item) => (
-                <li key={item.to}>
-                  <Link
-                    to={item.to}
-                    className="transition-colors duration-200 hover:text-[var(--color-ink-dark-heading)] hover:underline underline-offset-4"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link
-                  to="/contact"
-                  className="transition-colors duration-200 hover:text-[var(--color-ink-dark-heading)] hover:underline underline-offset-4"
-                >
-                  Visit Us
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Us */}
-          <div>
-            <h3 className="text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.2em] text-[var(--color-ink-dark-accent)]">
-              Get In Touch
-            </h3>
-            <ul className="mt-4 space-y-3 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-dark-body)]">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[var(--color-ink-dark-accent)]" />
-                <span>{siteConfig.contact.addressLines.join(' ')}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[var(--color-ink-dark-accent)]" />
-                <a
-                  href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`}
-                  className="hover:text-[var(--color-ink-dark-heading)] transition-colors"
-                >
-                  {siteConfig.contact.phone}
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[var(--color-ink-dark-accent)]" />
-                <a
-                  href={`mailto:${siteConfig.contact.email}`}
-                  className="hover:text-[var(--color-ink-dark-heading)] transition-colors"
-                >
-                  {siteConfig.contact.email}
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Follow Us */}
-          <div>
-            <h3 className="text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.2em] text-[var(--color-ink-dark-accent)]">
-              Follow Us
-            </h3>
-            <div className="mt-4 flex items-center gap-3">
-              {siteConfig.socialLinks.map((social) => (
-                <a
-                  key={social.key}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={social.label}
-                  className="flex h-11 w-11 items-center justify-center border border-[#F4EFE6]/25 text-[var(--color-ink-dark-body)] transition-all duration-200 hover:border-[var(--color-ink-dark-accent)] hover:text-[var(--color-ink-dark-heading)]"
-                >
-                  <SocialIcon name={social.key} />
-                </a>
-              ))}
-            </div>
-          </div>
+    <footer className="cafe-footer">
+      <div className="site-container">
+        <div className="footer-invitation"><div><p className="eyebrow">THERE’S A PLACE FOR YOU HERE</p><h2>Same time tomorrow?</h2></div><Link to="/contact" className="footer-visit">Come say hello <ArrowUpRight size={24} aria-hidden="true" /></Link></div>
+        <div className="footer-columns">
+          <div className="footer-about"><Coffee size={30} strokeWidth={1.2} aria-hidden="true" /><p>Good coffee. Comforting bites.<br />A little room to slow down.</p></div>
+          <div><h3>Take a look around</h3><nav aria-label="Footer navigation">{siteConfig.navLinks.map(link => <Link key={link.to} to={link.to}>{link.label}</Link>)}</nav></div>
+          <div><h3>Make a little time</h3>{siteConfig.contact.hours.map(hours => <p key={hours}>{hours}</p>)}<span className="footer-small">India Standard Time</span></div>
+          <div><h3>Let’s talk</h3><a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a><a href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}>{siteConfig.contact.phone}</a><Link to="/contact" className="footer-address-link">Visit & contact details <ArrowUpRight size={14} aria-hidden="true" /></Link></div>
         </div>
-
-        {/* Bottom Copyright */}
-        <div className="mt-12 border-t border-[#F4EFE6]/15 pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-[length:var(--text-eyebrow)] text-[var(--color-ink-dark-muted)]">
-          <p>© {CURRENT_YEAR} {siteConfig.name}. All Rights Reserved.</p>
-          <p>Coffee · Food · Good Company</p>
-        </div>
+        <div className="footer-wordmark" aria-hidden="true">Slowhour</div>
+        <div className="footer-bottom"><span>© {CURRENT_YEAR} {siteConfig.name}</span><span>Made for the moments in between.</span><a href="#page-content">Back to top <ArrowUp size={14} aria-hidden="true" /></a></div>
       </div>
     </footer>
   )

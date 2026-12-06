@@ -14,35 +14,61 @@ export default function LightboxModal({
   lenisRef,
 }) {
   const closeBtnRef = useRef(null)
+  const dialogRef = useRef(null)
+  const actionsRef = useRef({ onClose, onPrev, onNext })
   const isOpen = activeIndex !== null && activeIndex >= 0 && activeIndex < items.length
+
+  useEffect(() => {
+    actionsRef.current = { onClose, onPrev, onNext }
+  }, [onClose, onPrev, onNext])
 
   useEffect(() => {
     if (!isOpen) return
 
+    const previousFocus = document.activeElement
+    const previousOverflow = document.body.style.overflow
+    const background = [...document.querySelectorAll('header, .cafe-footer, .mobile-cafe-dock')]
+    const previousInert = background.map(element => element.inert)
+    background.forEach(element => { element.inert = true })
     const lenis = lenisRef?.current
     lenis?.stop()
     document.body.style.overflow = 'hidden'
     closeBtnRef.current?.focus()
 
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose()
-      if (e.key === 'ArrowLeft') onPrev()
-      if (e.key === 'ArrowRight') onNext()
+      if (e.key === 'Escape') { e.preventDefault(); actionsRef.current.onClose() }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); actionsRef.current.onPrev() }
+      if (e.key === 'ArrowRight') { e.preventDefault(); actionsRef.current.onNext() }
+      if (e.key === 'Tab') {
+        const buttons = [...dialogRef.current.querySelectorAll('button')]
+        const first = buttons[0]
+        const last = buttons[buttons.length - 1]
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+      }
+    }
+    const containFocus = event => {
+      if (!dialogRef.current?.contains(event.target)) closeBtnRef.current?.focus()
     }
     window.addEventListener('keydown', onKeyDown)
+    document.addEventListener('focusin', containFocus)
 
     return () => {
       lenis?.start()
-      document.body.style.overflow = ''
+      document.body.style.overflow = previousOverflow
+      background.forEach((element, index) => { element.inert = previousInert[index] })
       window.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('focusin', containFocus)
+      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true })
     }
-  }, [isOpen, onClose, onPrev, onNext, lenisRef])
+  }, [isOpen, lenisRef])
 
   if (!isOpen) return null
   const current = items[activeIndex]
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={current.title}
@@ -81,9 +107,10 @@ export default function LightboxModal({
           </button>
 
           <img
+            key={current.image}
             src={current.image}
             alt={current.title}
-            className="max-h-[70vh] w-auto max-w-full object-contain shadow-2xl"
+            className="content-arrival max-h-[70vh] w-auto max-w-full object-contain shadow-2xl"
           />
 
           <button
@@ -97,7 +124,7 @@ export default function LightboxModal({
         </div>
 
         {/* Caption */}
-        <div className="mt-4 text-center">
+        <div className="mt-4 text-center" aria-live="polite" aria-atomic="true">
           <h3 className="font-serif text-xl text-[var(--color-ink-dark-heading)]">{current.title}</h3>
           <p className="mt-1 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-dark-body)]">{current.caption}</p>
         </div>

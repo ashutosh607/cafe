@@ -1,12 +1,13 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Coffee, CupSoda, Sandwich, Croissant } from 'lucide-react'
+import { Coffee, CupSoda, Sandwich, Croissant, Search, X } from 'lucide-react'
 import { menuCategories } from '../data/menuData'
 import { gsap } from '../hooks/useLenisGsap'
 import SectionLabel from '../components/SectionLabel'
 import RevealHeading from '../components/RevealHeading'
 import ParallaxImage from '../components/ParallaxImage'
 import SeoHead from '../components/SeoHead'
+import { filterMenu } from '../utils/menuFilters'
 
 const categoryIcons = {
   coffee: Coffee,
@@ -17,24 +18,30 @@ const categoryIcons = {
 
 export default function MenuPage() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const selected = searchParams.get('category') || 'all'
+  const requestedCategory = searchParams.get('category')
+  const selected = menuCategories.some(category => category.id === requestedCategory) ? requestedCategory : 'all'
+  const query = searchParams.get('q') || ''
+  const resultsRef = useRef(null)
 
   const handleSelect = (id) => {
-    if (id === 'all') {
-      setSearchParams({})
-    } else {
-      setSearchParams({ category: id })
-    }
+    const next = new URLSearchParams(searchParams)
+    if (id === 'all') next.delete('category')
+    else next.set('category', id)
+    setSearchParams(next)
   }
 
-  const visibleCategories =
-    selected === 'all'
-      ? menuCategories
-      : menuCategories.filter((c) => c.id === selected)
+  const handleSearch = value => {
+    const next = new URLSearchParams(searchParams)
+    if (value) next.set('q', value)
+    else next.delete('q')
+    setSearchParams(next, { replace: true })
+  }
+  const visibleCategories = filterMenu(menuCategories, selected, query)
+  const resultCount = visibleCategories.reduce((count, category) => count + category.items.length, 0)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const ctx = gsap.context(() => {
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.fromTo(
         '[data-menu-card]',
         { y: 24, opacity: 0 },
@@ -46,8 +53,8 @@ export default function MenuPage() {
           ease: 'power3.out',
         }
       )
-    })
-    return () => ctx.revert()
+    }, resultsRef)
+    return () => media.revert()
   }, [selected])
 
   return (
@@ -86,11 +93,12 @@ export default function MenuPage() {
       </section>
 
       {/* Category Filter Bar */}
-      <div className="border-b border-[#30251E]/10 bg-[#F4EFE6]">
+      <div className="menu-filter-bar border-b border-[#30251E]/10 bg-[#F4EFE6]">
         <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-5 py-4 sm:px-8 lg:justify-center lg:px-12">
           <button
             type="button"
             onClick={() => handleSelect('all')}
+            aria-pressed={selected === 'all'}
             className={`inline-flex min-h-[44px] shrink-0 items-center px-5 py-2.5 text-[length:var(--text-eyebrow)] font-medium tracking-wide transition-all duration-200 ${
               selected === 'all'
                 ? 'bg-[#795437] text-[#FAF7F2]'
@@ -108,6 +116,7 @@ export default function MenuPage() {
                 key={cat.id}
                 type="button"
                 onClick={() => handleSelect(cat.id)}
+                aria-pressed={isActive}
                 className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 px-5 py-2.5 text-[length:var(--text-eyebrow)] font-medium tracking-wide transition-all duration-200 ${
                   isActive
                     ? 'bg-[#795437] text-[#FAF7F2]'
@@ -123,7 +132,17 @@ export default function MenuPage() {
       </div>
 
       {/* Editorial 2-Column Category Grid */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section ref={resultsRef} className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-12" aria-label="Menu items">
+        <div className="menu-search-row">
+          <div className="menu-search-field">
+            <Search size={18} aria-hidden="true" />
+            <label className="sr-only" htmlFor="menu-search">Search the menu</label>
+            <input id="menu-search" type="search" value={query} onChange={event => handleSearch(event.target.value)} placeholder="Find your favourite… coffee, chai, chocolate" />
+            {query && <button type="button" onClick={() => handleSearch('')} aria-label="Clear menu search"><X size={17} /></button>}
+          </div>
+          <p role="status" aria-live="polite">{resultCount} {resultCount === 1 ? 'item' : 'items'} to enjoy</p>
+        </div>
+        {resultCount === 0 && <div className="menu-empty"><Coffee size={34} strokeWidth={1.2} aria-hidden="true" /><h2>No little cravings found.</h2><p>Try a different search, or explore the full menu.</p><button type="button" onClick={() => setSearchParams({})}>Show the full menu</button></div>}
         <div
           className={`grid grid-cols-1 gap-x-12 gap-y-16 ${
             visibleCategories.length > 1 ? 'lg:grid-cols-2' : 'max-w-4xl mx-auto'

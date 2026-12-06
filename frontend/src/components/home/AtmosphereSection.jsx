@@ -18,12 +18,11 @@ export default function AtmosphereSection() {
   useEffect(() => {
     const el = sectionRef.current
     if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const ctx = gsap.context(() => {
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.fromTo(
         bgRef.current,
-        { scale: 1.0, xPercent: -2 },
+        { scale: 1.05, xPercent: -2 },
         {
           scale: 1.12,
           xPercent: 2,
@@ -39,9 +38,9 @@ export default function AtmosphereSection() {
 
       gsap.fromTo(
         overlayRef.current,
-        { opacity: 0.72 },
+        { opacity: 0.95 },
         {
-          opacity: 0.48,
+          opacity: 0.85,
           ease: 'none',
           scrollTrigger: {
             trigger: el,
@@ -53,7 +52,7 @@ export default function AtmosphereSection() {
       )
     }, sectionRef)
 
-    return () => ctx.revert()
+    return () => media.revert()
   }, [])
 
   return (

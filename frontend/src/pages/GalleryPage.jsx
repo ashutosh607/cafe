@@ -5,6 +5,7 @@ import RevealHeading from '../components/RevealHeading'
 import ParallaxImage from '../components/ParallaxImage'
 import LightboxModal from '../components/LightboxModal'
 import SeoHead from '../components/SeoHead'
+import TiltedCard from '../components/animations/TiltedCard'
 
 export default function GalleryPage({ lenisRef }) {
   const [filter, setFilter] = useState('All')
@@ -51,7 +52,8 @@ export default function GalleryPage({ lenisRef }) {
             <button
               key={cat}
               type="button"
-              onClick={() => setFilter(cat)}
+              onClick={() => { setFilter(cat); setActiveIndex(null) }}
+              aria-pressed={filter === cat}
               className={`inline-flex min-h-[44px] items-center px-4 py-2 text-[length:var(--text-eyebrow)] tracking-wide transition-colors ${
                 filter === cat
                   ? 'bg-[#795437] text-[#FAF7F2]'
@@ -74,30 +76,37 @@ export default function GalleryPage({ lenisRef }) {
                   : 'aspect-[4/3]'
 
             return (
-              <button
+              <TiltedCard
                 key={item.id}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                className="group relative block w-full break-inside-avoid overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B28A62]"
+                maxTilt={4}
+                scaleOnHover={1.01}
+                className="break-inside-avoid"
               >
-                <ParallaxImage
-                  src={item.image}
-                  alt={item.title}
-                  className={`${aspectClass} w-full`}
-                  imgClassName="transition-transform duration-300 ease-out group-hover:scale-[1.04]"
-                  parallaxSpeed={6}
-                  delay={(idx % 3) * 0.08}
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171612]/85 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  <span className="text-[length:var(--text-eyebrow)] uppercase tracking-[0.2em] text-[var(--color-ink-dark-accent)]">
-                    {item.category}
-                  </span>
-                  <p className="font-serif text-[length:var(--text-item-name)] text-[var(--color-ink-dark-heading)]">
-                    {item.title}
-                  </p>
-                </div>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`View ${item.title}`}
+                  className="gallery-tile group relative block w-full overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B28A62]"
+                >
+                  <ParallaxImage
+                    src={item.image}
+                    alt={item.title}
+                    className={`${aspectClass} w-full`}
+                    imgClassName="transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                    parallaxSpeed={6}
+                    delay={(idx % 3) * 0.08}
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171612]/85 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                    <span className="text-[length:var(--text-eyebrow)] uppercase tracking-[0.2em] text-[var(--color-ink-dark-accent)]">
+                      {item.category}
+                    </span>
+                    <p className="font-serif text-[length:var(--text-item-name)] text-[var(--color-ink-dark-heading)]">
+                      {item.title}
+                    </p>
+                  </div>
+                </button>
+              </TiltedCard>
             )
           })}
         </div>

@@ -3,6 +3,10 @@ import AtmosphereSection from '../components/home/AtmosphereSection'
 import SectionLabel from '../components/SectionLabel'
 import RevealHeading from '../components/RevealHeading'
 import SeoHead from '../components/SeoHead'
+import { Coffee, Croissant, Heart } from 'lucide-react'
+import { useEntrance } from '../hooks/useEntrance'
+
+const valueIcons = [Coffee, Croissant, Heart]
 
 const values = [
   {
@@ -23,6 +27,7 @@ const values = [
 ]
 
 export default function AboutPage() {
+  const valuesRef = useEntrance()
   return (
     <main className="pt-20 bg-[#F4EFE6]">
       <SeoHead
@@ -33,7 +38,7 @@ export default function AboutPage() {
       <StorySection headingTag="h1" />
 
       {/* Three Pillars */}
-      <section className="bg-[#FAF7F2] text-[#30251E] border-y border-[#30251E]/10 py-16 sm:py-20">
+      <section ref={valuesRef} className="about-values bg-[#FAF7F2] text-[#30251E] border-y border-[#30251E]/10 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="max-w-xl">
             <SectionLabel text="WHAT WE BELIEVE IN" />
@@ -44,11 +49,15 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {values.map((val) => (
+            {values.map((val, index) => {
+              const Icon = valueIcons[index]
+              return (
               <div
                 key={val.number}
-                className="border-t border-[#30251E]/15 pt-6"
+                data-enter
+                className="about-value-card"
               >
+                <Icon size={28} strokeWidth={1.25} aria-hidden="true" />
                 <span className="text-[length:var(--text-eyebrow)] font-medium tracking-[0.2em] text-[var(--color-ink-light-accent)]">
                   {val.number}
                 </span>
@@ -59,7 +68,7 @@ export default function AboutPage() {
                   {val.text}
                 </p>
               </div>
-            ))}
+            )})}
           </div>
         </div>
       </section>

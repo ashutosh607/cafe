@@ -21,9 +21,8 @@ export default function ParallaxImage({
     const wrapper = wrapperRef.current
     const img = imgRef.current
     if (!wrapper || !img) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const ctx = gsap.context(() => {
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.fromTo(
         wrapper,
         { clipPath: 'inset(12% 0% 0% 0%)', opacity: 0.2 },
@@ -43,9 +42,9 @@ export default function ParallaxImage({
 
       gsap.fromTo(
         img,
-        { scale: 1.12 },
+        { scale: 1.12 + parallaxSpeed / 100 },
         {
-          scale: 1.04,
+          scale: 1.04 + parallaxSpeed / 100,
           duration: 1.2,
           delay,
           ease: 'power3.out',
@@ -75,8 +74,8 @@ export default function ParallaxImage({
       }
     }, wrapperRef)
 
-    return () => ctx.revert()
-  }, [delay, parallaxSpeed])
+    return () => media.revert()
+  }, [delay, parallaxSpeed, src])
 
   return (
     <div ref={wrapperRef} className={`overflow-hidden ${className}`}>

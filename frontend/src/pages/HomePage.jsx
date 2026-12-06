@@ -1,17 +1,16 @@
 import SeoHead from '../components/SeoHead'
 import HeroSection from '../components/home/HeroSection'
-import SteamTransition from '../components/home/SteamTransition'
+
 import StorySection from '../components/home/StorySection'
-import SectionDivider from '../components/home/SectionDivider'
 import CinematicMenuShowcase from '../components/home/CinematicMenuShowcase'
 import SignatureFavourites from '../components/home/SignatureFavourites'
 import AtmosphereSection from '../components/home/AtmosphereSection'
 import GalleryPreview from '../components/home/GalleryPreview'
-import TestimonialsSection from '../components/home/TestimonialsSection'
+import CoffeeRitual from '../components/home/CoffeeRitual'
+import CafeQuestions from '../components/home/CafeQuestions'
 import VisitUsSection from '../components/home/VisitUsSection'
-import MobileContactBar from '../components/home/MobileContactBar'
 
-export default function HomePage({ introReady, lenisRef }) {
+export default function HomePage({ lenisRef }) {
   return (
     <main>
       <SeoHead
@@ -19,23 +18,16 @@ export default function HomePage({ introReady, lenisRef }) {
         description="Good coffee, comforting bites, and moments worth slowing down for. Visit Slowhour Café for espresso, spiced masala chai, grilled sandwiches, and fresh bakes."
         path="/"
       />
-      <HeroSection introReady={introReady} />
-      <SteamTransition />
-      <StorySection />
-      <SectionDivider from="#F4EFE6" to="#171612" />
-      <CinematicMenuShowcase />
-      <SectionDivider from="#171612" to="#F4EFE6" flip />
+      <HeroSection />
+
       <SignatureFavourites />
-      <SectionDivider from="#F4EFE6" to="#171612" />
+      <CinematicMenuShowcase />
+      <StorySection />
       <AtmosphereSection />
-      <SectionDivider from="#171612" to="#FAF7F2" flip />
       <GalleryPreview lenisRef={lenisRef} />
-      <SectionDivider from="#FAF7F2" to="#171612" />
-      <TestimonialsSection />
-      <SectionDivider from="#171612" to="#F4EFE6" flip />
+      <CoffeeRitual />
+      <CafeQuestions />
       <VisitUsSection />
-      <SectionDivider from="#F4EFE6" to="#171612" />
-      <MobileContactBar />
     </main>
   )
 }

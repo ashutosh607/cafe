@@ -1,0 +1,12 @@
+{
+  "mode": "implement",
+  "objective": "Polish the café website with purposeful motion, useful interactive components, responsive navigation, and verified behavior",
+  "allowed_write_scope": ["frontend/", ".gravitas/sessions/website-polish/"],
+  "acceptance_criteria": ["Homepage has animated hero and interactive menu discovery", "Menu supports search, category filtering, and useful empty state", "Gallery traps and restores focus", "Contact does not falsely report sending", "Desktop and mobile browser checks pass", "Build and lint pass"],
+  "planning": "compact",
+  "context_depth": "dependency",
+  "verification_depth": "impact",
+  "delegation": "none",
+  "reason_codes": ["multiple-files", "shared-motion", "interactive-components"],
+  "schema_note": "The skill references schemas that are not included in this checkout; using the task-contract reference and explicit verification runner."
+}

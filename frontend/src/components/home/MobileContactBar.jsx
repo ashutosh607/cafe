@@ -1,40 +1,20 @@
-import { MessageCircle, Phone } from 'lucide-react'
-import { siteConfig } from '../../data/siteConfig'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Coffee, MapPin, ArrowUp } from 'lucide-react'
 
 export default function MobileContactBar() {
-  const { phone } = siteConfig.contact
-  const telHref = `tel:${phone.replace(/\s+/g, '')}`
-  const waDigits = phone.replace(/\D/g, '')
-  const waMessage = encodeURIComponent(
-    `Hi ${siteConfig.name}, I'd like to place an order!`
-  )
-  const waHref = `https://wa.me/${waDigits}?text=${waMessage}`
-
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY > window.innerHeight * 0.8)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
   return (
-    <div
-      role="region"
-      aria-label="Quick order and contact actions"
-      className="fixed inset-x-4 bottom-3 z-40 flex items-center gap-2.5 md:hidden"
-    >
-      <a
-        href={waHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Order on WhatsApp"
-        className="flex flex-1 items-center justify-center gap-2 bg-[#795437] px-4 py-3 text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.14em] text-[#FAF7F2] shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-colors hover:bg-[#8E6544] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ink-dark-accent)]"
-      >
-        <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-        <span>Order on WhatsApp</span>
-      </a>
-
-      <a
-        href={telHref}
-        aria-label={`Call Us at ${phone}`}
-        className="flex items-center justify-center gap-2 border border-[#E6C18E]/40 bg-[#171612]/95 px-4 py-3 text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.14em] text-[#FAF7F2] shadow-[0_10px_28px_rgba(0,0,0,0.45)] backdrop-blur-md transition-colors hover:border-[#E6C18E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ink-dark-accent)]"
-      >
-        <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-        <span>Call Us</span>
-      </a>
-    </div>
+    <nav aria-label="Quick café navigation" className={`mobile-cafe-dock ${visible ? 'is-visible' : ''}`} inert={!visible}>
+      <Link to="/menu"><Coffee size={17} aria-hidden="true" />Our menu</Link>
+      <Link to="/contact"><MapPin size={17} aria-hidden="true" />Visit us</Link>
+      <a href="#page-content" aria-label="Back to top"><ArrowUp size={18} aria-hidden="true" /></a>
+    </nav>
   )
 }

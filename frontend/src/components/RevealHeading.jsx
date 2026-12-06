@@ -13,17 +13,14 @@ export default function RevealHeading({
   immediate = false,
 }) {
   const containerRef = useRef(null)
+  const lineKey = JSON.stringify(lines)
 
   useEffect(() => {
     const el = containerRef.current
     if (!el) return
 
-    const prefersReduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
-    if (prefersReduced) return
-
-    const ctx = gsap.context(() => {
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
       const inners = el.querySelectorAll('.line-mask-inner')
       gsap.fromTo(
         inners,
@@ -48,8 +45,8 @@ export default function RevealHeading({
       )
     }, containerRef)
 
-    return () => ctx.revert()
-  }, [delay, immediate, lines])
+    return () => media.revert()
+  }, [delay, immediate, lineKey])
 
   return (
     <Tag ref={containerRef} className={className}>

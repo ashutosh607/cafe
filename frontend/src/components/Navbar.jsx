@@ -13,6 +13,13 @@ export default function Navbar({ lenisRef }) {
   const isHome = location.pathname === '/'
 
   useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const closeOnDesktop = () => { if (desktop.matches) setMobileOpen(false) }
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => desktop.removeEventListener('change', closeOnDesktop)
+  }, [])
+
+  useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 48)
     }
@@ -29,10 +36,10 @@ export default function Navbar({ lenisRef }) {
       document.body.style.overflow = 'hidden'
       const firstLink = overlayRef.current?.querySelector('a, button')
       firstLink?.focus()
-    } else {
-      lenis?.start()
-      document.body.style.overflow = ''
     }
+    const background = [...document.querySelectorAll('#page-content, .cafe-footer, .mobile-cafe-dock')]
+    const previousInert = background.map(element => element.inert)
+    if (mobileOpen) background.forEach(element => { element.inert = true })
 
     const onKeyDown = (e) => {
       if (!mobileOpen) return
@@ -64,7 +71,11 @@ export default function Navbar({ lenisRef }) {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
-      document.body.style.overflow = ''
+      if (mobileOpen) {
+        lenis?.start()
+        document.body.style.overflow = ''
+        background.forEach((element, index) => { element.inert = previousInert[index] })
+      }
       window.removeEventListener('keydown', onKeyDown)
     }
   }, [mobileOpen, lenisRef])
@@ -77,13 +88,14 @@ export default function Navbar({ lenisRef }) {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           useSolidBg
             ? 'bg-[#171612]/95 backdrop-blur-md border-b border-[#F4EFE6]/10 py-3.5'
-            : 'bg-gradient-to-b from-[#171612]/75 via-[#171612]/30 to-transparent py-5'
+            : 'bg-[#171612] border-b border-[#F4EFE6]/10 py-5'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
           {/* Brand Wordmark */}
           <Link
             to="/"
+            tabIndex={mobileOpen ? -1 : undefined}
             className="group flex items-center gap-2.5 text-[#FAF7F2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B28A62]"
           >
             <CoffeeCupIcon className="h-6 w-6 text-[#B28A62] transition-transform duration-300 group-hover:-translate-y-0.5" />
@@ -95,14 +107,14 @@ export default function Navbar({ lenisRef }) {
           {/* Desktop Links */}
           <nav
             aria-label="Main navigation"
-            className="hidden items-center gap-8 md:flex"
+            className="hidden items-center gap-8 lg:flex"
           >
             {siteConfig.navLinks.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
                 className={({ isActive }) =>
-                  `relative py-1 text-sm tracking-wide transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ink-dark-accent)] ${
+                  `group relative py-1 text-sm tracking-wide transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ink-dark-accent)] ${
                     isActive
                       ? 'text-[var(--color-ink-dark-heading)] font-medium'
                       : 'text-[var(--color-ink-dark-body)] hover:text-[var(--color-ink-dark-heading)]'
@@ -124,7 +136,7 @@ export default function Navbar({ lenisRef }) {
           </nav>
 
           {/* Desktop Visit Us CTA */}
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Link
               to="/contact"
               className="group inline-flex items-center gap-2 border border-[var(--color-ink-dark-accent)]/70 bg-[#795437] px-4 py-2 text-[length:var(--text-eyebrow)] font-medium tracking-wider text-[#FAF7F2] uppercase transition-all duration-300 hover:border-[#FAF7F2] hover:bg-[#8E6544] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ink-dark-accent)]"
@@ -142,7 +154,7 @@ export default function Navbar({ lenisRef }) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-overlay"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-11 w-11 items-center justify-center text-[#FAF7F2] transition-colors hover:text-[#B28A62] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B28A62] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center text-[#FAF7F2] transition-colors hover:text-[#B28A62] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B28A62] lg:hidden"
           >
             {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -156,7 +168,7 @@ export default function Navbar({ lenisRef }) {
         role="dialog"
         aria-modal={mobileOpen ? 'true' : undefined}
         aria-label="Mobile navigation menu"
-        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#171612] px-6 pt-28 pb-10 transition-all duration-300 md:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#171612] px-6 pt-28 pb-10 transition-all duration-300 lg:hidden ${
           mobileOpen
             ? 'pointer-events-auto visible opacity-100 translate-y-0'
             : 'pointer-events-none invisible opacity-0 -translate-y-4'

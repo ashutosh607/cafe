@@ -15,9 +15,8 @@ export default function SectionLabel({
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const ctx = gsap.context(() => {
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
       const label = el.querySelector('[data-label-text]')
       const line = el.querySelector('[data-label-line]')
 
@@ -48,7 +47,7 @@ export default function SectionLabel({
       }
     }, ref)
 
-    return () => ctx.revert()
+    return () => media.revert()
   }, [])
 
   const textColor = light

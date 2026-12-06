@@ -14,14 +14,8 @@ export function useLenisGsap() {
   const lenisRef = useRef(null)
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
-
-    if (prefersReducedMotion) {
-      return undefined
-    }
-
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -49,9 +43,18 @@ export function useLenisGsap() {
       const target = document.querySelector(hash)
       if (!target) return
       e.preventDefault()
-      lenis.scrollTo(target, { offset: -72 })
+      const focusTarget = () => {
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+        target.focus({ preventScroll: true })
+      }
+      lenis.scrollTo(target, { offset: -88, onComplete: focusTarget })
     }
     document.addEventListener('click', onAnchorClick)
+
+    const refreshOnFonts = () => ScrollTrigger.refresh()
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(refreshOnFonts).catch(() => {})
+    }
 
     return () => {
       document.removeEventListener('click', onAnchorClick)
@@ -60,6 +63,8 @@ export function useLenisGsap() {
       lenis.destroy()
       lenisRef.current = null
     }
+    })
+    return () => media.revert()
   }, [])
 
   return lenisRef

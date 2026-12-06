@@ -1,111 +1,148 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
-import { gsap } from '../../hooks/useLenisGsap'
+import { ArrowUpRight, Coffee, CupSoda, Sandwich, Croissant } from 'lucide-react'
 import { menuCategories } from '../../data/menuData'
-import SectionLabel from '../SectionLabel'
-import RevealHeading from '../RevealHeading'
+import { gsap } from '../../hooks/useLenisGsap'
+import { useEntrance } from '../../hooks/useEntrance'
+import SpotlightCard from '../animations/SpotlightCard'
+import Magnet from '../animations/Magnet'
 
-/**
- * Compact 4-card menu teaser ("Four Chapters of Everyday Comfort") for the Home page.
- */
+const icons = [Coffee, CupSoda, Sandwich, Croissant]
+const labels = ['Coffee', 'Tea & coolers', 'Something savoury', 'Something sweet']
+
 export default function CinematicMenuShowcase() {
-  const containerRef = useRef(null)
+  const [selected, setSelected] = useState('coffee')
+  const ref = useEntrance()
+  const panelRef = useRef(null)
+  const category = menuCategories.find((item) => item.id === selected)
 
   useEffect(() => {
-    const el = containerRef.current
-    if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const panel = panelRef.current
+    if (!panel) return
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const img = panel.querySelector('.discovery-photo img')
+      const items = panel.querySelectorAll('.discovery-items li')
 
-    const ctx = gsap.context(() => {
-      const cards = el.querySelectorAll('[data-chapter-card]')
-      gsap.fromTo(
-        cards,
-        { y: 28, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          stagger: 0.1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 82%',
-            once: true,
-          },
-        }
-      )
-    }, containerRef)
+      if (img) {
+        gsap.fromTo(
+          img,
+          { clipPath: 'inset(0% 10% 0% 0%)', scale: 1.08, opacity: 0.45 },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            scale: 1,
+            opacity: 1,
+            duration: 0.7,
+            ease: 'power3.out',
+            clearProps: 'clipPath,transform,opacity',
+          }
+        )
+      }
 
-    return () => ctx.revert()
-  }, [])
+      if (items.length) {
+        gsap.fromTo(
+          items,
+          { y: 12, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            stagger: 0.06,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          }
+        )
+      }
+    }, panelRef)
+    return () => media.revert()
+  }, [selected])
 
   return (
     <section
       id="our-menu"
-      ref={containerRef}
-      className="bg-[#171612] py-16 text-[#F4EFE6] lg:py-24"
+      ref={ref}
+      className="menu-discovery section-space"
+      aria-labelledby="discovery-heading"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="mb-10 max-w-2xl sm:mb-12">
-          <SectionLabel text="CRAFTED DAILY" light />
-          <RevealHeading
-            lines={['Four Chapters of', 'Everyday Comfort']}
-            className="mt-4 font-serif text-3xl font-normal leading-tight text-[#FAF7F2] sm:text-5xl"
-          />
+      <div className="site-container">
+        <div className="section-heading-row" data-enter>
+          <div>
+            <p className="eyebrow">GOOD THINGS, MADE WITH CARE</p>
+            <h2 id="discovery-heading" className="display-heading">
+              What are you
+              <br />
+              <em>in the mood for?</em>
+            </h2>
+          </div>
+          <Magnet>
+            <Link to="/menu" className="text-link">
+              The complete menu <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </Magnet>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {menuCategories.map((cat) => (
-            <article
-              key={cat.id}
-              data-chapter-card
-              className="group flex flex-col overflow-hidden bg-[#201D18] ring-1 ring-[#F4EFE6]/10 transition-colors duration-300 hover:ring-[#B28A62]/45"
+        <div
+          className="discovery-options"
+          role="group"
+          aria-label="Explore menu categories"
+          data-enter
+        >
+          {menuCategories.map((item, index) => {
+            const Icon = icons[index]
+            return (
+              <button
+                type="button"
+                key={item.id}
+                aria-pressed={selected === item.id}
+                onClick={() => setSelected(item.id)}
+              >
+                <Icon size={19} aria-hidden="true" />
+                <span>{labels[index]}</span>
+                <span className="option-number">0{index + 1}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        <div ref={panelRef} data-enter>
+          <SpotlightCard className="discovery-panel">
+            <div className="discovery-photo">
+              <img
+                key={category.image}
+                src={category.image}
+                alt={category.label}
+                width="900"
+                height="672"
+                loading="lazy"
+              />
+              <span className="photo-caption">A LITTLE TASTE OF SLOWHOUR</span>
+            </div>
+            <div
+              key={selected}
+              className="discovery-copy content-arrival"
+              aria-live="polite"
+              aria-atomic="true"
             >
-              <div className="aspect-[4/3] overflow-hidden">
-                <img
-                  src={cat.image}
-                  alt={`${cat.label} — ${cat.subtitle}`}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              </div>
-
-              <div className="flex flex-1 flex-col p-5">
-                <span className="text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.2em] text-[var(--color-ink-dark-accent)]">
-                  {cat.number}
-                </span>
-
-                <h3 className="mt-1.5 font-serif text-[length:var(--text-item-name)] sm:text-xl font-normal text-[var(--color-ink-dark-heading)]">
-                  {cat.label}
-                </h3>
-
-                <p className="mt-2 line-clamp-2 flex-1 text-[length:var(--text-body)] leading-[var(--leading-body)] text-[var(--color-ink-dark-body)]">
-                  {cat.subtitle}
-                </p>
-
-                <div className="mt-5 pt-3 border-t border-[#F4EFE6]/15">
-                  <Link
-                    to={`/menu?category=${cat.id}`}
-                    className="group/link inline-flex items-center gap-2 text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.18em] text-[var(--color-ink-dark-heading)] transition-colors hover:text-[var(--color-ink-dark-accent)]"
-                  >
-                    <span>Explore</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:translate-x-1" />
-                  </Link>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-10 flex justify-center sm:mt-12">
-          <Link
-            to="/menu"
-            className="group inline-flex items-center gap-2.5 bg-[#795437] px-7 py-3.5 text-[length:var(--text-eyebrow)] font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-all duration-300 hover:bg-[#8E6544] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ink-dark-accent)]"
-          >
-            <span>View Full Menu</span>
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
+              <p className="eyebrow">{category.eyebrow}</p>
+              <h3>{category.showcaseTitle}</h3>
+              <p>{category.showcaseDescription}</p>
+              <ul className="discovery-items">
+                {category.items.slice(0, 3).map((item) => (
+                  <li key={item.name}>
+                    <span>{item.name}</span>
+                    <strong>{item.price}</strong>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                to={`/menu?category=${category.id}`}
+                className="text-link"
+              >
+                Explore {category.label.toLowerCase()}{' '}
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
+          </SpotlightCard>
         </div>
       </div>
     </section>
