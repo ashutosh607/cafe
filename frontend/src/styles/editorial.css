@@ -16,16 +16,17 @@
 .hero-stamp { box-shadow: 0 8px 24px #17161212; }
 .hero-bottom a:hover svg { transform: translateY(3px); }
 .hero-bottom a svg { transition: transform .2s; }
-.menu-discovery { background: #20251f; color: #f4efe6; }
+.menu-discovery { background: #20251f; color: #f4efe6; padding-block: clamp(48px, 4.8vw, 72px); }
+.menu-discovery .section-heading-row { margin-bottom: 24px; }
 .menu-discovery .eyebrow { color: #d8bf99; }
 .menu-discovery .display-heading em { color: #d8bf99; }
-.discovery-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 32px; }
-.discovery-options button { display: flex; align-items: center; gap: 12px; padding: 18px; min-height: 60px; border: 1px solid #f4efe626; border-radius: 4px; color: #e1d7c8; font-size: 12px; transition: background .25s, color .25s, border-color .25s; text-align: left; }
+.discovery-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+.discovery-options button { display: flex; align-items: center; gap: 12px; padding: 14px 16px; min-height: 52px; border: 1px solid #f4efe626; border-radius: 4px; color: #e1d7c8; font-size: 12px; transition: background .25s, color .25s, border-color .25s; text-align: left; }
 .discovery-options button:hover { border-color: #d8bf99; }
 .discovery-options button[aria-pressed='true'] { background: #e7d8bd; color: #30251e; border-color: #e7d8bd; }
 .option-number { margin-left: auto; font-size: 10px; opacity: .65; }
-.discovery-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-.discovery-photo { position: relative; overflow: hidden; border-radius: 6px; background: #171612; aspect-ratio: 1.2; }
+.discovery-panel { display: grid; grid-template-columns: 1fr 1.08fr; gap: 44px; align-items: center; }
+.discovery-photo { position: relative; overflow: hidden; border-radius: 6px; background: #171612; aspect-ratio: 1.32; max-height: 410px; width: 100%; }
 .discovery-photo img, .ritual-photo img { width: 100%; height: 100%; object-fit: cover; animation: image-arrival .65s ease-out both; }
 .photo-caption { position: absolute; bottom: 20px; left: 20px; background: #171612d9; border: 1px solid #f4efe633; padding: 10px 14px; color: #f4efe6; font-size: 9px; letter-spacing: .18em; }
 .discovery-copy { min-width: 0; }

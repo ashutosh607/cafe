@@ -21,12 +21,13 @@ export default function Navbar({ lenisRef }) {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 48)
+      const threshold = isHome ? Math.max(48, window.innerHeight * 0.75) : 48
+      setScrolled(window.scrollY > threshold)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [isHome])
 
   // Lock background scroll, trap focus inside mobile overlay, and support Escape
   useEffect(() => {
@@ -88,7 +89,7 @@ export default function Navbar({ lenisRef }) {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           useSolidBg
             ? 'bg-[#171612]/95 backdrop-blur-md border-b border-[#F4EFE6]/10 py-3.5'
-            : 'bg-[#171612] border-b border-[#F4EFE6]/10 py-5'
+            : 'bg-gradient-to-b from-[#191510]/65 via-[#191510]/25 to-transparent py-5'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">

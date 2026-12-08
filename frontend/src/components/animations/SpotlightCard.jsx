@@ -7,6 +7,7 @@ import { useRef } from 'react'
 export default function SpotlightCard({
   children,
   className = '',
+  contentClassName = '',
   spotlightColor = 'rgba(230, 193, 142, 0.12)',
 }) {
   const ref = useRef(null)
@@ -38,10 +39,10 @@ export default function SpotlightCard({
         className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
         style={{
           opacity: 'var(--spot-opacity, 0)',
-          background: `radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 50%), ${spotlightColor}, transparent 72%)`,
+          background: `radial-gradient(340px circle at var(--spot-x, 50%) var(--spot-y, 50%), ${spotlightColor}, transparent 72%)`,
         }}
       />
-      <div className="relative z-10">{children}</div>
+      <div className={`relative z-10 ${contentClassName}`}>{children}</div>
     </div>
   )
 }

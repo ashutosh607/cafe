@@ -27,7 +27,7 @@ export default function CinematicMenuShowcase() {
       if (img) {
         gsap.fromTo(
           img,
-          { clipPath: 'inset(0% 10% 0% 0%)', scale: 1.08, opacity: 0.45 },
+          { clipPath: 'inset(0% 0% 0% 10%)', scale: 1.07, opacity: 0.45 },
           {
             clipPath: 'inset(0% 0% 0% 0%)',
             scale: 1,
@@ -69,9 +69,7 @@ export default function CinematicMenuShowcase() {
           <div>
             <p className="eyebrow">GOOD THINGS, MADE WITH CARE</p>
             <h2 id="discovery-heading" className="display-heading">
-              What are you
-              <br />
-              <em>in the mood for?</em>
+              What are you <em>in the mood for?</em>
             </h2>
           </div>
           <Magnet>
@@ -105,18 +103,11 @@ export default function CinematicMenuShowcase() {
         </div>
 
         <div ref={panelRef} data-enter>
-          <SpotlightCard className="discovery-panel">
-            <div className="discovery-photo">
-              <img
-                key={category.image}
-                src={category.image}
-                alt={category.label}
-                width="900"
-                height="672"
-                loading="lazy"
-              />
-              <span className="photo-caption">A LITTLE TASTE OF SLOWHOUR</span>
-            </div>
+          <SpotlightCard
+            className="rounded-md border border-[#f4efe6]/10 bg-[#1b1f1a]/60 p-5 sm:p-7 lg:p-8"
+            contentClassName="discovery-panel"
+          >
+            {/* Left Side: Editorial Copy & Menu Preview */}
             <div
               key={selected}
               className="discovery-copy content-arrival"
@@ -141,6 +132,19 @@ export default function CinematicMenuShowcase() {
                 Explore {category.label.toLowerCase()}{' '}
                 <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
+            </div>
+
+            {/* Right Side: Featured Category Photography */}
+            <div className="discovery-photo">
+              <img
+                key={category.image}
+                src={category.image}
+                alt={category.label}
+                width="900"
+                height="672"
+                loading="lazy"
+              />
+              <span className="photo-caption">A LITTLE TASTE OF SLOWHOUR</span>
             </div>
           </SpotlightCard>
         </div>
