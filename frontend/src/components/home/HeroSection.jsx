@@ -89,7 +89,13 @@ export default function HeroSection() {
   const progressWrapRef = useRef(null)
   const segmentFillRefs = useRef([])
   const sealRef = useRef(null)
-  const [activeChapter, setActiveChapter] = useState(0)
+  const [initialIdx] = useState(() =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 4
+      : 0
+  )
+  const [activeChapter, setActiveChapter] = useState(initialIdx)
 
   // High-performance canvas frame engine + GSAP ScrollTrigger
   useEffect(() => {
@@ -313,6 +319,29 @@ export default function HeroSection() {
     const media = gsap.matchMedia()
 
     media.add('(prefers-reduced-motion: no-preference)', () => {
+      // Initialize chapter visibility cleanly (only Chapter 01 visible at t=0)
+      chapterRefs.current.forEach((el, idx) => {
+        if (!el) return
+        const lines = el.querySelectorAll('[data-hero-line]')
+        const fades = el.querySelectorAll('[data-hero-fade]')
+        gsap.killTweensOf([el, lines, fades])
+        if (idx === 0) {
+          gsap.set(el, {
+            opacity: 1,
+            visibility: 'visible',
+            y: 0,
+            pointerEvents: 'auto',
+          })
+        } else {
+          gsap.set(el, {
+            opacity: 0,
+            visibility: 'hidden',
+            y: 26,
+            pointerEvents: 'none',
+          })
+        }
+      })
+
       // Initial restrained entrance animation (no artificial delay)
       const ch0 = chapterRefs.current[0]
       if (ch0) {
@@ -325,7 +354,7 @@ export default function HeroSection() {
           .fromTo(
             lines,
             { yPercent: 108, opacity: 0.01 },
-            { yPercent: 0, opacity: 1, duration: 1.1, stagger: 0.12 },
+            { yPercent: 0, opacity: 1, duration: 1.05, stagger: 0.12 },
             '-=0.7'
           )
           .fromTo(
@@ -350,16 +379,6 @@ export default function HeroSection() {
           )
         }
       }
-
-      // Initialize chapter visibility (only Chapter 01 visible at t=0)
-      chapterRefs.current.forEach((el, idx) => {
-        if (!el) return
-        if (idx === 0) {
-          gsap.set(el, { opacity: 1, y: 0, pointerEvents: 'auto' })
-        } else {
-          gsap.set(el, { opacity: 0, y: 26, pointerEvents: 'none' })
-        }
-      })
 
       const scrollDist = window.innerWidth < 768 ? '+=170%' : '+=260%'
 
@@ -432,7 +451,7 @@ export default function HeroSection() {
               gsap.to(prevLines, {
                 yPercent: goingForward ? -105 : 105,
                 opacity: 0,
-                duration: 0.38,
+                duration: 0.36,
                 stagger: 0.05,
                 ease: 'power2.in',
                 overwrite: 'auto',
@@ -440,15 +459,18 @@ export default function HeroSection() {
               gsap.to(prevFades, {
                 opacity: 0,
                 y: goingForward ? -12 : 12,
-                duration: 0.28,
+                duration: 0.26,
                 ease: 'power2.in',
                 overwrite: 'auto',
               })
               gsap.to(prevEl, {
                 opacity: 0,
-                duration: 0.36,
+                duration: 0.34,
                 ease: 'power2.in',
                 overwrite: 'auto',
+                onComplete: () => {
+                  gsap.set(prevEl, { visibility: 'hidden' })
+                },
               })
             }
 
@@ -456,14 +478,19 @@ export default function HeroSection() {
               const nextLines = nextEl.querySelectorAll('[data-hero-line]')
               const nextFades = nextEl.querySelectorAll('[data-hero-fade]')
               gsap.killTweensOf([nextEl, nextLines, nextFades])
-              gsap.set(nextEl, { opacity: 1, y: 0, pointerEvents: 'auto' })
+              gsap.set(nextEl, {
+                opacity: 1,
+                visibility: 'visible',
+                y: 0,
+                pointerEvents: 'auto',
+              })
               gsap.fromTo(
                 nextLines,
                 { yPercent: goingForward ? 108 : -108, opacity: 0.01 },
                 {
                   yPercent: 0,
                   opacity: 1,
-                  duration: 0.82,
+                  duration: 0.8,
                   stagger: 0.09,
                   delay: 0.14,
                   ease: 'power3.out',
@@ -476,7 +503,7 @@ export default function HeroSection() {
                 {
                   opacity: 1,
                   y: 0,
-                  duration: 0.6,
+                  duration: 0.58,
                   stagger: 0.07,
                   delay: 0.16,
                   ease: 'power3.out',
@@ -531,11 +558,12 @@ export default function HeroSection() {
       {/* Chapter Typography Layers */}
       <div
         ref={initialUiRef}
-        className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-end pb-24 sm:justify-center sm:pb-0 px-6 sm:px-10 lg:px-14"
+        className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-end pb-28 sm:justify-center sm:pb-0 px-6 sm:px-10 lg:px-14"
       >
-        <div className="relative h-[300px] sm:h-[340px] max-w-xl">
+        <div className="grid grid-cols-1 grid-rows-1 w-full max-w-2xl lg:max-w-[min(780px,54vw)]">
           {CHAPTERS.map((ch, idx) => {
             const isFirst = idx === 0
+            const isInitial = idx === initialIdx
             const HeadingTag = isFirst ? 'h1' : 'h2'
 
             return (
@@ -545,7 +573,9 @@ export default function HeroSection() {
                   chapterRefs.current[idx] = el
                 }}
                 aria-hidden={activeChapter !== idx}
-                className="absolute inset-0 flex flex-col justify-center"
+                className={`col-start-1 row-start-1 flex flex-col justify-center ${
+                  isInitial ? '' : 'opacity-0 invisible pointer-events-none'
+                }`}
               >
                 <p
                   data-hero-fade
@@ -557,7 +587,7 @@ export default function HeroSection() {
 
                 <HeadingTag
                   id={isFirst ? 'hero-heading' : undefined}
-                  className="font-serif text-[clamp(2.85rem,7.2vw,7.5rem)] font-normal leading-[0.98] tracking-[-0.02em] text-[#F8F1E7]"
+                  className="font-serif text-[clamp(2.45rem,5.4vw,5.75rem)] font-normal leading-[0.98] tracking-[-0.02em] text-[#F8F1E7]"
                 >
                   <span className="line-mask">
                     <span data-hero-line className="line-mask-inner">
